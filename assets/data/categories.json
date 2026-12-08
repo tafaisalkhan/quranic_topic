@@ -1,0 +1,20 @@
+[
+  { "id": "people", "title": "Pious Men", "arabicTitle": "الصالحون" },
+  { "id": "piousWomen", "title": "Pious Women", "arabicTitle": "الصالحات" },
+  { "id": "sinnerMen", "title": "Negative Examples (Men)", "arabicTitle": "العصاة من الرجال" },
+  { "id": "sinnerWomen", "title": "Negative Examples (Women)", "arabicTitle": "العاصيات من النساء" },
+  { "id": "animalsAndBirds", "title": "Animals and Birds", "arabicTitle": "الحيوانات والطيور" },
+  { "id": "plantsAndNature", "title": "Plants, Fruits & Nature", "arabicTitle": "النباتات والثمار والطبيعة" },
+  { "id": "allahNames", "title": "Allah's Names & Attributes", "arabicTitle": "أسماء الله وصفاته" },
+  { "id": "finalProphet", "title": "The Final Prophet ﷺ", "arabicTitle": "خَاتَمُ النَّبِيِّينَ ﷺ" },
+  { "id": "prophets", "title": "Prophets & Messengers", "arabicTitle": "الأنبياء والمرسلون" },
+  { "id": "morality", "title": "Human Nature & Morality", "arabicTitle": "الأخلاق والنفس البشرية" },
+  { "id": "jannah", "title": "Jannah (Paradise)", "arabicTitle": "الْجَنَّة" },
+  { "id": "jahannam", "title": "Jahannam (Hellfire)", "arabicTitle": "جَهَنَّم" },
+  { "id": "angels", "title": "The Angels", "arabicTitle": "الْمَلَائِكَة" },
+  { "id": "iblees", "title": "Iblees & Shaytan", "arabicTitle": "إِبْلِيس وَالشَّيْطَان" },
+  { "id": "jinn", "title": "The Jinn", "arabicTitle": "الْجِنّ" },
+  { "id": "stories", "title": "Stories & History", "arabicTitle": "القصص والأحداث" },
+  { "id": "guidance", "title": "Commands & Guidance", "arabicTitle": "الأوامر والنواهي" },
+  { "id": "dailyLearning", "title": "Daily Learning", "arabicTitle": "التعلم اليومي" }
+]

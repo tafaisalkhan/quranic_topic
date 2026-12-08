@@ -1,0 +1,254 @@
+[
+  {
+    "id": "maryam-righteous-woman",
+    "title": "Maryam (Mary) — Devotion & Purity",
+    "arabicName": "مَرْيَم",
+    "section": "people",
+    "shortIntroduction": "Maryam is the only woman named explicitly in the Quran, honored with Surah 19 and praised for her devotion and faith.",
+    "ayahKeys": ["3:42", "3:45", "19:16", "19:27", "66:12"],
+    "references": ["Quran 3:42-47, 19:16-34 (Saheeh International)"]
+  },
+  {
+    "id": "ant-an-naml",
+    "title": "The Ant (An-Naml)",
+    "arabicName": "النَّمْل",
+    "section": "animalsAndBirds",
+    "shortIntroduction": "Surah 27 (An-Naml) is named after the ant, highlighting awareness, community care, and Prophet Sulayman's gratitude.",
+    "ayahKeys": ["27:18", "27:19"],
+    "references": ["Quran 27:18-19 (Saheeh International)"]
+  },
+  {
+    "id": "bee-an-nahl",
+    "title": "The Bee & Honey (An-Nahl)",
+    "arabicName": "النَّحْل",
+    "section": "animalsAndBirds",
+    "shortIntroduction": "Surah An-Nahl (Chapter 16) highlights the bee's guided instinct and honey as a healing for humanity.",
+    "ayahKeys": ["16:68", "16:69"],
+    "references": ["Quran 16:68-69 (Saheeh International)"]
+  },
+  {
+    "id": "hoopoe-an-naml",
+    "title": "The Hoopoe (Al-Hudhud)",
+    "arabicName": "الْهُدْهُد",
+    "section": "animalsAndBirds",
+    "shortIntroduction": "The hoopoe bird brought Prophet Sulayman verified news of the Queen of Sheba and her people's sun-worship.",
+    "ayahKeys": ["27:20", "27:22", "27:28"],
+    "references": ["Quran 27:20-28 (Saheeh International)"]
+  },
+  {
+    "id": "crow-al-maidah",
+    "title": "The Crow (Al-Ghurab)",
+    "arabicName": "الْغُرَاب",
+    "section": "animalsAndBirds",
+    "shortIntroduction": "Allah sent a crow scratching the ground to show the son of Adam how to bury his brother.",
+    "ayahKeys": ["5:31"],
+    "references": ["Quran 5:27-31 (Saheeh International)"]
+  },
+  {
+    "id": "spider-al-ankabut",
+    "title": "The Spider (Al-Ankabut)",
+    "arabicName": "الْعَنكَبُوت",
+    "section": "animalsAndBirds",
+    "shortIntroduction": "Surah Al-Ankabut (29:41) uses the spider's web as a parable for the fragility of false objects of worship.",
+    "ayahKeys": ["29:41"],
+    "references": ["Quran 29:41 (Saheeh International)"]
+  },
+  {
+    "id": "great-fish-yunus",
+    "title": "The Great Fish (Al-Hut) & Yunus",
+    "arabicName": "الْحُوت",
+    "section": "animalsAndBirds",
+    "shortIntroduction": "A great fish swallowed Prophet Yunus, and from its belly he called upon Allah in sincere repentance.",
+    "ayahKeys": ["37:142", "21:87", "21:88"],
+    "references": ["Quran 37:139-148, 21:87-88 (Saheeh International)"]
+  },
+  {
+    "id": "fig-and-olive",
+    "title": "The Fig & The Olive (At-Tin)",
+    "arabicName": "التِّين وَالزَّيْتُون",
+    "section": "plantsAndNature",
+    "shortIntroduction": "Allah swears by the fig and the olive in Surah At-Tin (95:1), drawing attention to their blessings.",
+    "ayahKeys": ["95:1", "95:2", "95:3", "95:4"],
+    "references": ["Quran 95:1-4 (Saheeh International)"]
+  },
+  {
+    "id": "allah-names-al-hashr",
+    "title": "Allah's Beautiful Names (Al-Hashr)",
+    "arabicName": "أَسْمَاءُ اللَّهِ الْحُسْنَى",
+    "section": "allahNames",
+    "shortIntroduction": "Surah Al-Hashr (59:22-24) gathers many of Allah's names—Al-Malik, Al-Quddus, As-Salam, Al-Mu'min, Al-Aziz.",
+    "ayahKeys": ["59:22", "59:23", "59:24"],
+    "references": ["Quran 59:22-24 (Saheeh International)"]
+  },
+  {
+    "id": "prophet-adam",
+    "title": "Prophet Adam (عليه السلام)",
+    "arabicName": "آدَم",
+    "section": "prophets",
+    "shortIntroduction": "The first human and Prophet, taught the names of all things and forgiven after sincere repentance.",
+    "ayahKeys": ["2:30", "2:31", "2:34", "2:37", "7:19", "7:23"],
+    "references": ["Quran 2:30-37, 7:19-25 (Saheeh International)"]
+  },
+  {
+    "id": "prophet-nuh",
+    "title": "Prophet Nuh (عليه السلام)",
+    "arabicName": "نُوح",
+    "section": "prophets",
+    "shortIntroduction": "A steadfast Messenger who called his people to Allah for centuries and was saved with the believers in the Ark.",
+    "ayahKeys": ["71:1", "71:2", "11:25", "11:36", "11:42"],
+    "references": ["Quran 71:1-4, 11:25-48 (Saheeh International)"]
+  },
+  {
+    "id": "prophet-ibrahim",
+    "title": "Prophet Ibrahim (عليه السلام)",
+    "arabicName": "إِبْرَاهِيم",
+    "section": "prophets",
+    "shortIntroduction": "Khalilullah (the close friend of Allah), tested with great trials and made a leader for humanity.",
+    "ayahKeys": ["2:124", "2:127", "14:35", "14:40", "37:102"],
+    "references": ["Quran 2:124-129, 14:35-41 (Saheeh International)"]
+  },
+  {
+    "id": "prophet-musa",
+    "title": "Prophet Musa (عليه السلام)",
+    "arabicName": "مُوسَى",
+    "section": "prophets",
+    "shortIntroduction": "The most frequently mentioned Prophet in the Quran, sent to Pharaoh and the Children of Israel.",
+    "ayahKeys": ["20:14", "20:25", "28:7", "28:24", "26:62"],
+    "references": ["Quran 20:9-28, 28:1-43 (Saheeh International)"]
+  },
+  {
+    "id": "prophet-yusuf",
+    "title": "Prophet Yusuf (عليه السلام)",
+    "arabicName": "يُوسُف",
+    "section": "prophets",
+    "shortIntroduction": "Known as the 'best of stories' (Surah 12), illustrating patience, chastity, and forgiving one's brothers.",
+    "ayahKeys": ["12:4", "12:23", "12:90", "12:92", "12:101"],
+    "references": ["Quran 12:1-111 (Saheeh International)"]
+  },
+  {
+    "id": "prophet-isa",
+    "title": "Prophet Isa (عليه السلام)",
+    "arabicName": "عِيسَى",
+    "section": "prophets",
+    "shortIntroduction": "Born miraculously to Maryam, given the Injil, and honored as a righteous Prophet and Messenger of Allah.",
+    "ayahKeys": ["19:30", "19:31", "3:45", "3:49", "5:110"],
+    "references": ["Quran 19:30-34, 3:45-55 (Saheeh International)"]
+  },
+  {
+    "id": "pharaoh-arrogance",
+    "title": "Pharaoh — Arrogance & Fall",
+    "arabicName": "فِرْعَوْن",
+    "section": "examples",
+    "shortIntroduction": "Pharaoh is presented in the Quran as a warning against tyranny, arrogance, and rejecting clear truth.",
+    "ayahKeys": ["28:4", "28:38", "28:40", "10:90"],
+    "references": ["Quran 28:4-40, 10:90-92 (Saheeh International)"]
+  },
+  {
+    "id": "patience-and-prayer",
+    "title": "Patience & Prayer (Sabr & Salah)",
+    "arabicName": "الصَّبْر وَالصَّلَاة",
+    "section": "morality",
+    "shortIntroduction": "Allah commands believers to seek help through patience and prayer, promising that Allah is with the patient.",
+    "ayahKeys": ["2:153", "2:45", "3:200", "39:10"],
+    "references": ["Quran 2:153, 2:45, 39:10 (Saheeh International)"]
+  },
+  {
+    "id": "jannah-al-firdaws",
+    "title": "Jannah (Paradise) & Al-Firdaws",
+    "arabicName": "الْجَنَّة وَالْفِرْدَوْس",
+    "section": "hereafter",
+    "shortIntroduction": "The Quran describes Jannah as gardens beneath which rivers flow, with peace, security, and Al-Firdaws as the highest abode.",
+    "ayahKeys": ["23:1", "23:11", "47:15", "32:17"],
+    "references": ["Quran 23:1-11, 47:15 (Saheeh International)"]
+  },
+  {
+    "id": "iblees-arrogance",
+    "title": "Iblees & The Danger of Arrogance",
+    "arabicName": "إِبْلِيس وَالْكِبْر",
+    "section": "unseen",
+    "shortIntroduction": "Iblees refused Allah's command to prostrate to Adam out of pride and arrogance, becoming a clear warning for humanity.",
+    "ayahKeys": ["2:34", "7:12", "18:50", "38:76"],
+    "references": ["Quran 2:34, 7:11-18, 18:50 (Saheeh International)"]
+  },
+  {
+    "id": "companions-of-the-cave",
+    "title": "Companions of the Cave (Ashab al-Kahf)",
+    "arabicName": "أَصْحَابُ الْكَهْف",
+    "section": "stories",
+    "shortIntroduction": "Young believers who stood firm on monotheism and sought refuge in a cave, where Allah protected them.",
+    "ayahKeys": ["18:10", "18:13", "18:18", "18:25"],
+    "references": ["Quran 18:9-26 (Saheeh International)"]
+  },
+  {
+    "id": "justice-and-truth",
+    "title": "Standing Firm for Justice",
+    "arabicName": "الْقِسْط وَالْعَدْل",
+    "section": "guidance",
+    "shortIntroduction": "The Quran commands believers to stand firmly for justice as witnesses to Allah, even against themselves.",
+    "ayahKeys": ["4:135", "5:8", "16:90"],
+    "references": ["Quran 4:135, 5:8, 16:90 (Saheeh International)"]
+  },
+  {
+    "id": "seeking-knowledge-dua",
+    "title": "Seeking Beneficial Knowledge",
+    "arabicName": "طَلَبُ الْعِلْم",
+    "section": "dailyLearning",
+    "shortIntroduction": "Allah taught Prophet Muhammad ﷺ to pray: 'My Lord, increase me in knowledge.'",
+    "ayahKeys": ["20:114", "39:9", "58:11"],
+    "references": ["Quran 20:114, 39:9, 58:11 (Saheeh International)"]
+  },
+  {
+    "id": "asiyah-wife-of-pharaoh",
+    "title": "Asiyah — Wife of Pharaoh",
+    "arabicName": "آسِيَة امْرَأَةُ فِرْعَوْن",
+    "section": "people",
+    "shortIntroduction": "Presented by Allah as an example for all believers for her faith and courage inside Pharaoh's palace.",
+    "ayahKeys": ["66:11", "28:9"],
+    "references": ["Quran 66:11, 28:9 (Saheeh International)"]
+  },
+  {
+    "id": "wife-of-ibrahim-sarah",
+    "title": "Wife of Ibrahim (Sarah)",
+    "arabicName": "زَوْجَةُ إِبْرَاهِيم",
+    "section": "people",
+    "shortIntroduction": "Given glad tidings of Ishaq and Yaqub by the angels in her old age.",
+    "ayahKeys": ["11:71", "11:72", "51:29"],
+    "references": ["Quran 11:71-73, 51:29 (Saheeh International)"]
+  },
+  {
+    "id": "mother-of-musa",
+    "title": "The Mother of Musa",
+    "arabicName": "أُمُّ مُوسَى",
+    "section": "people",
+    "shortIntroduction": "Inspired by Allah to place baby Musa in the river with complete trust that Allah would return him.",
+    "ayahKeys": ["28:7", "20:38", "20:39"],
+    "references": ["Quran 28:7-13 (Saheeh International)"]
+  },
+  {
+    "id": "luqman-the-wise",
+    "title": "Luqman the Wise (Pious Man)",
+    "arabicName": "لُقْمَان",
+    "section": "people",
+    "shortIntroduction": "Granted wisdom by Allah; Surah 31 records his timeless advice to his son on faith, gratitude, and humility.",
+    "ayahKeys": ["31:12", "31:13", "31:17", "31:18"],
+    "references": ["Quran 31:12-19 (Saheeh International)"]
+  },
+  {
+    "id": "dhul-qarnayn",
+    "title": "Dhul-Qarnayn (Righteous Ruler)",
+    "arabicName": "ذُو الْقَرْنَيْن",
+    "section": "people",
+    "shortIntroduction": "A righteous, empowered ruler who traveled east and west, upheld justice, and built the barrier against Ya'juj and Ma'juj.",
+    "ayahKeys": ["18:83", "18:84", "18:98"],
+    "references": ["Quran 18:83-98 (Saheeh International)"]
+  },
+  {
+    "id": "believing-man-surah-yasin",
+    "title": "The Believing Man of Surah Yasin",
+    "arabicName": "حَبِيبُ النَّجَّار (سُورَة يس)",
+    "section": "people",
+    "shortIntroduction": "A righteous man who came running from the farthest part of the city to support the three messengers in Surah Yasin.",
+    "ayahKeys": ["36:13", "36:20", "36:26", "36:27"],
+    "references": ["Quran 36:13-27 (Saheeh International)"]
+  }
+]
