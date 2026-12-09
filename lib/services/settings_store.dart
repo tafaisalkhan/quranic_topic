@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../core/localization/app_locale.dart';
 
 class ReciterOption {
   const ReciterOption({required this.id, required this.name});
@@ -21,9 +22,11 @@ class SettingsStore extends ChangeNotifier {
 
   double _arabicFontSize = 26.0;
   int _reciterId = 7;
+  AppLanguage _language = AppLanguage.english;
 
   double get arabicFontSize => _arabicFontSize;
   int get reciterId => _reciterId;
+  AppLanguage get language => _language;
 
   String get reciterName => reciters
       .firstWhere((r) => r.id == _reciterId, orElse: () => reciters.first)
@@ -36,6 +39,11 @@ class SettingsStore extends ChangeNotifier {
 
   void setReciterId(int id) {
     _reciterId = id;
+    notifyListeners();
+  }
+
+  void setLanguage(AppLanguage lang) {
+    _language = lang;
     notifyListeners();
   }
 }

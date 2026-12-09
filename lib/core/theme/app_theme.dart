@@ -40,10 +40,10 @@ class AppTheme {
         ),
       ),
       textTheme: const TextTheme(
-        headlineMedium: TextStyle(fontWeight: FontWeight.w700, color: inkDark),
-        titleLarge: TextStyle(fontWeight: FontWeight.w600, color: inkDark),
-        bodyLarge: TextStyle(fontSize: 16, height: 1.55, color: inkDark),
-        bodyMedium: TextStyle(fontSize: 14, height: 1.5, color: inkMuted),
+        headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: inkDark),
+        titleLarge: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: inkDark),
+        bodyLarge: TextStyle(fontSize: 15, height: 1.5, color: inkDark),
+        bodyMedium: TextStyle(fontSize: 13, height: 1.45, color: inkMuted),
       ),
     );
   }
@@ -76,9 +76,10 @@ class AppTheme {
         ),
       ),
       textTheme: const TextTheme(
-        headlineMedium: TextStyle(fontWeight: FontWeight.w700, color: darkText),
-        titleLarge: TextStyle(fontWeight: FontWeight.w600, color: darkText),
-        bodyLarge: TextStyle(fontSize: 16, height: 1.55, color: darkText),
+        headlineMedium: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: darkText),
+        titleLarge: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: darkText),
+        bodyLarge: TextStyle(fontSize: 15, height: 1.5, color: darkText),
+        bodyMedium: TextStyle(fontSize: 13, height: 1.45, color: Color(0xFFB0C4BE)),
       ),
     );
   }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../core/localization/app_locale.dart';
 import '../../core/theme/app_theme.dart';
 import '../../models/quran_models.dart';
 import '../../services/progress_store.dart';
 import '../../services/quran_audio_service.dart';
 import '../../services/settings_store.dart';
+import '../../services/topic_repository.dart';
 
 class TopicDetailScreen extends StatefulWidget {
   const TopicDetailScreen({super.key, required this.topic});
@@ -18,6 +20,45 @@ class TopicDetailScreen extends StatefulWidget {
 class _TopicDetailScreenState extends State<TopicDetailScreen> {
   final PageController _ayahPageController = PageController();
   int _currentAyahIndex = 0;
+  late List<AyahReference> _ayahs;
+
+  @override
+  void initState() {
+    super.initState();
+    _ayahs = List<AyahReference>.from(widget.topic.ayahs);
+    _loadMoreAyahsFromJson();
+  }
+
+  Future<void> _loadMoreAyahsFromJson() async {
+    try {
+      final langCode = SettingsStore.instance.language.code;
+      final index = await TopicRepository.instance.loadIndex();
+      final match = index.where((e) => e.id == widget.topic.id).toList();
+      if (match.isEmpty) return;
+
+      final fetched = await TopicRepository.instance.loadAyahsForTopic(
+        match.first,
+        languageCode: langCode,
+      );
+      if (!mounted || fetched.isEmpty) return;
+
+      if (langCode != 'en') {
+        setState(() => _ayahs = fetched);
+        return;
+      }
+
+      final existingKeys = _ayahs.map((a) => a.key).toSet();
+      final merged = [..._ayahs];
+      for (final a in fetched) {
+        if (!existingKeys.contains(a.key)) {
+          merged.add(a);
+        }
+      }
+      if (merged.length > _ayahs.length) {
+        setState(() => _ayahs = merged);
+      }
+    } catch (_) {}
+  }
 
   @override
   void dispose() {
@@ -59,11 +100,6 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
                 subject: topic.title,
               );
             },
-          ),
-          IconButton(
-            tooltip: 'Report Correction',
-            icon: const Icon(Icons.flag_outlined),
-            onPressed: () => _showCorrectionDialog(context),
           ),
         ],
       ),
@@ -112,172 +148,164 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ),
           const SizedBox(height: 12),
           _SectionCard(
-            title: 'What the Quran Explicitly Says',
+            title: AppStrings.get(SettingsStore.instance.language, 'whatQuranSays'),
             child: Text(topic.explicitQuranicStatement),
           ),
-          // E, F, G: Horizontal Left/Right Ayah PageView with Arrow Indicators
-          if (topic.ayahs.isNotEmpty) ...[
+          // E, F, G: All Related Ayah Cards (1 card per Ayah)
+          if (_ayahs.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Related Ayahs (${_currentAyahIndex + 1} of ${topic.ayahs.length})',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.emerald,
-                      ),
-                ),
-                Row(
-                  children: [
-                    IconButton(
-                      tooltip: 'Previous Ayah',
-                      icon: const Icon(Icons.chevron_left_rounded),
-                      onPressed: _currentAyahIndex > 0
-                          ? () => _ayahPageController.previousPage(
-                                duration: const Duration(milliseconds: 260),
-                                curve: Curves.easeOut,
-                              )
-                          : null,
-                    ),
-                    IconButton(
-                      tooltip: 'Next Ayah',
-                      icon: const Icon(Icons.chevron_right_rounded),
-                      onPressed: _currentAyahIndex < topic.ayahs.length - 1
-                          ? () => _ayahPageController.nextPage(
-                                duration: const Duration(milliseconds: 260),
-                                curve: Curves.easeOut,
-                              )
-                          : null,
-                    ),
-                  ],
-                ),
-              ],
+            Text(
+              '${AppStrings.get(SettingsStore.instance.language, 'relatedAyahs')} (${_ayahs.length})',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.emerald,
+                  ),
             ),
-            SizedBox(
-              height: 330,
-              child: PageView.builder(
-                controller: _ayahPageController,
-                itemCount: topic.ayahs.length,
-                onPageChanged: (i) => setState(() => _currentAyahIndex = i),
-                itemBuilder: (context, index) {
-                  final ayah = topic.ayahs[index];
-                  return ListenableBuilder(
-                    listenable: Listenable.merge([
-                      QuranAudioService.instance,
-                      SettingsStore.instance,
-                      ProgressStore.instance,
-                    ]),
-                    builder: (context, _) {
-                      final audio = QuranAudioService.instance;
-                      final isPlaying = audio.playingAyahKey == ayah.key;
-                      final isSaved = ProgressStore.instance.isBookmarked(topic.id);
+            for (final ayah in _ayahs) ...[
+              const SizedBox(height: 10),
+              ListenableBuilder(
+                listenable: Listenable.merge([
+                  QuranAudioService.instance,
+                  SettingsStore.instance,
+                  ProgressStore.instance,
+                ]),
+                builder: (context, _) {
+                  final audio = QuranAudioService.instance;
+                  final isPlaying = audio.playingAyahKey == ayah.key;
+                  final isSaved = ProgressStore.instance.isBookmarked(topic.id);
 
-                      return Card(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          side: BorderSide(
-                            color: isPlaying
-                                ? AppTheme.emerald
-                                : AppTheme.gold.withValues(alpha: 0.25),
-                            width: isPlaying ? 1.8 : 1.0,
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Expanded(
-                                child: SingleChildScrollView(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                                    children: [
-                                      Text(
-                                        '${ayah.arabicText} ﴿${ayah.ayahNumber}﴾',
-                                        textDirection: TextDirection.rtl,
-                                        textAlign: TextAlign.right,
-                                        style: AppTheme.arabicAyahStyle.copyWith(
-                                          fontSize: SettingsStore.instance.arabicFontSize,
-                                          color: isPlaying ? AppTheme.emerald : null,
-                                        ),
-                                      ),
-                                      const Divider(height: 20),
-                                      Text(
-                                        'Surah ${ayah.surahName} • Verse ${ayah.ayahNumber} (${ayah.key})',
-                                        style: const TextStyle(
-                                          color: AppTheme.emerald,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Text(
-                                        ayah.translation,
-                                        style: Theme.of(context).textTheme.bodyLarge,
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        '${ayah.translationSource} • ${ayah.contextNote}',
-                                        style: Theme.of(context).textTheme.bodySmall,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
+                  return Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(
+                        color: isPlaying
+                            ? AppTheme.emerald
+                            : AppTheme.gold.withValues(alpha: 0.25),
+                        width: isPlaying ? 1.8 : 1.0,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (isPlaying && audio.activeWordIndex != null)
+                            RichText(
+                              textDirection: TextDirection.rtl,
+                              textAlign: TextAlign.right,
+                              text: TextSpan(
                                 children: [
-                                  IconButton(
-                                    tooltip: isPlaying ? 'Pause' : 'Play Recitation',
-                                    icon: Icon(
-                                      isPlaying
-                                          ? Icons.pause_rounded
-                                          : Icons.play_arrow_rounded,
+                                  for (var w = 0;
+                                      w < ayah.arabicText.split(' ').length;
+                                      w++)
+                                    TextSpan(
+                                      text: '${ayah.arabicText.split(' ')[w]} ',
+                                      style: AppTheme.arabicAyahStyle.copyWith(
+                                        fontSize: SettingsStore.instance.arabicFontSize,
+                                        color: w == audio.activeWordIndex
+                                            ? AppTheme.gold
+                                            : AppTheme.emerald,
+                                        backgroundColor: w == audio.activeWordIndex
+                                            ? AppTheme.gold.withValues(alpha: 0.18)
+                                            : null,
+                                      ),
+                                    ),
+                                  TextSpan(
+                                    text: '﴿${ayah.ayahNumber}﴾',
+                                    style: AppTheme.arabicAyahStyle.copyWith(
+                                      fontSize: SettingsStore.instance.arabicFontSize,
                                       color: AppTheme.emerald,
                                     ),
-                                    onPressed: () =>
-                                        audio.toggleAyahRecitation(ayah.key),
-                                  ),
-                                  IconButton(
-                                    tooltip: 'Bookmark',
-                                    icon: Icon(
-                                      isSaved ? Icons.favorite : Icons.favorite_border,
-                                      color: isSaved ? AppTheme.emerald : null,
-                                    ),
-                                    onPressed: () => ProgressStore.instance
-                                        .toggleBookmark(topic.id),
-                                  ),
-                                  IconButton(
-                                    tooltip: 'Share',
-                                    icon: const Icon(
-                                      Icons.share_outlined,
-                                      color: AppTheme.emerald,
-                                    ),
-                                    onPressed: () {
-                                      Share.share(
-                                        '${ayah.arabicText}\n"${ayah.translation}"\n— Surah ${ayah.surahName} (${ayah.key})',
-                                        subject: topic.title,
-                                      );
-                                    },
                                   ),
                                 ],
                               ),
+                            )
+                          else
+                            Text(
+                              '${ayah.arabicText} ﴿${ayah.ayahNumber}﴾',
+                              textDirection: TextDirection.rtl,
+                              textAlign: TextAlign.right,
+                              style: AppTheme.arabicAyahStyle.copyWith(
+                                fontSize: SettingsStore.instance.arabicFontSize,
+                                color: isPlaying ? AppTheme.emerald : null,
+                              ),
+                            ),
+                          const Divider(height: 20),
+                          Text(
+                            'Surah ${ayah.surahName} • Verse ${ayah.ayahNumber} (${ayah.key})',
+                            style: const TextStyle(
+                              color: AppTheme.emerald,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            ayah.translation,
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${ayah.translationSource} • ${ayah.contextNote}',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              IconButton(
+                                tooltip: isPlaying ? 'Pause' : 'Play Recitation',
+                                icon: Icon(
+                                  isPlaying
+                                      ? Icons.pause_rounded
+                                      : Icons.play_arrow_rounded,
+                                  color: AppTheme.emerald,
+                                ),
+                                onPressed: () async {
+                                  await audio.toggleAyahRecitation(ayah.key);
+                                  if (audio.lastError != null && context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(content: Text('Audio error: ${audio.lastError}')),
+                                    );
+                                  }
+                                },
+                              ),
+                              IconButton(
+                                tooltip: 'Bookmark',
+                                icon: Icon(
+                                  isSaved ? Icons.favorite : Icons.favorite_border,
+                                  color: isSaved ? AppTheme.emerald : null,
+                                ),
+                                onPressed: () => ProgressStore.instance
+                                    .toggleBookmark(topic.id),
+                              ),
+                              IconButton(
+                                tooltip: 'Share',
+                                icon: const Icon(
+                                  Icons.share_outlined,
+                                  color: AppTheme.emerald,
+                                ),
+                                onPressed: () {
+                                  Share.share(
+                                    '${ayah.arabicText}\n"${ayah.translation}"\n— Surah ${ayah.surahName} (${ayah.key})',
+                                    subject: topic.title,
+                                  );
+                                },
+                              ),
                             ],
                           ),
-                        ),
-                      );
-                    },
+                        ],
+                      ),
+                    ),
                   );
                 },
               ),
-            ),
+            ],
           ],
           const SizedBox(height: 12),
           Card(
             child: ExpansionTile(
               initiallyExpanded: true,
-              title: const Text('Detailed Explanation'),
+              title: Text(AppStrings.get(SettingsStore.instance.language, 'detailedExplanation')),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [Text(topic.detailedExplanation)],
             ),
@@ -286,7 +314,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
             const SizedBox(height: 12),
             Card(
               child: ExpansionTile(
-                title: const Text('Scholarly Tafsir'),
+                title: Text(AppStrings.get(SettingsStore.instance.language, 'tafsir')),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 children: [
                   for (final tafsir in topic.tafsirNotes)
@@ -301,7 +329,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ],
           const SizedBox(height: 12),
           _SectionCard(
-            title: 'Main Lessons',
+            title: AppStrings.get(SettingsStore.instance.language, 'mainLessons'),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -315,7 +343,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ),
           const SizedBox(height: 12),
           _SectionCard(
-            title: 'Practical Application',
+            title: AppStrings.get(SettingsStore.instance.language, 'practicalApplication'),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -355,7 +383,7 @@ class _TopicDetailScreenState extends State<TopicDetailScreen> {
           ],
           const SizedBox(height: 12),
           _SectionCard(
-            title: 'References & Sources',
+            title: AppStrings.get(SettingsStore.instance.language, 'references'),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

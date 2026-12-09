@@ -57,13 +57,16 @@ class TopicRepository {
   }
 
   /// Resolves all Ayah keys for a topic from local cache or Quran Foundation API.
-  Future<List<AyahReference>> loadAyahsForTopic(TopicIndexEntry entry) async {
+  Future<List<AyahReference>> loadAyahsForTopic(
+    TopicIndexEntry entry, {
+    String languageCode = 'en',
+  }) async {
     final results = <AyahReference>[];
     for (final key in entry.ayahKeys) {
       final parts = key.split(':');
       final surah = int.tryParse(parts.first) ?? 1;
       final ayah = int.tryParse(parts.last) ?? 1;
-      final data = await _api.fetchAyahByKey(key);
+      final data = await _api.fetchAyahByKey(key, languageCode: languageCode);
       if (data != null && (data['arabic']?.isNotEmpty ?? false)) {
         results.add(
           AyahReference(
@@ -72,7 +75,7 @@ class TopicRepository {
             ayahNumber: ayah,
             arabicText: data['arabic']!,
             translation: data['translation'] ?? '',
-            translationSource: 'Quran Foundation (Saheeh International)',
+            translationSource: 'Quran Foundation ($languageCode)',
             contextNote: entry.shortIntroduction,
           ),
         );

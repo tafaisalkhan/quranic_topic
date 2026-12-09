@@ -8,19 +8,43 @@ import '../core/network/api_rate_limiter.dart';
 import 'settings_store.dart';
 
 class QuranAudioService extends ChangeNotifier {
-  QuranAudioService._();
+  QuranAudioService._() {
+    _player.onPositionChanged.listen((pos) {
+      _positionMs = pos.inMilliseconds;
+      notifyListeners();
+    });
+    _player.onPlayerComplete.listen((_) {
+      _playingAyahKey = null;
+      _positionMs = 0;
+      _activeSegments = const [];
+      notifyListeners();
+    });
+  }
   static final QuranAudioService instance = QuranAudioService._();
 
   final AudioPlayer _player = AudioPlayer();
   final ApiRateLimiter _rateLimiter = ApiRateLimiter();
   final Map<String, String> _audioUrlCache = {};
+  final Map<String, List<List<int>>> _segmentsCache = {};
   String? _playingAyahKey;
   bool _isLoading = false;
   String? _lastError;
+  int _positionMs = 0;
+  List<List<int>> _activeSegments = const [];
 
   String? get playingAyahKey => _playingAyahKey;
   bool get isLoading => _isLoading;
   String? get lastError => _lastError;
+
+  int? get activeWordIndex {
+    if (_playingAyahKey == null || _activeSegments.isEmpty) return null;
+    for (final seg in _activeSegments) {
+      if (seg.length >= 3 && _positionMs >= seg[1] && _positionMs <= seg[2]) {
+        return seg[0] - 1;
+      }
+    }
+    return null;
+  }
 
   Future<void> toggleAyahRecitation(String ayahKey) async {
     if (_playingAyahKey == ayahKey) {
@@ -36,7 +60,11 @@ class QuranAudioService extends ChangeNotifier {
     try {
       final url = await _fetchRecitationUrl(ayahKey);
       if (url != null) {
-        await _player.play(UrlSource(url));
+        final reciterId = SettingsStore.instance.reciterId;
+        _activeSegments = _segmentsCache['audio_url_${reciterId}_$ayahKey'] ?? const [];
+        _positionMs = 0;
+        await _player.setReleaseMode(ReleaseMode.stop);
+        await _player.play(UrlSource(url, mimeType: 'audio/mpeg'));
       } else {
         _lastError = 'No audio URL found for $ayahKey';
         _playingAyahKey = null;
@@ -53,6 +81,8 @@ class QuranAudioService extends ChangeNotifier {
   Future<void> stop() async {
     await _player.stop();
     _playingAyahKey = null;
+    _positionMs = 0;
+    _activeSegments = const [];
     notifyListeners();
   }
 
@@ -76,7 +106,7 @@ class QuranAudioService extends ChangeNotifier {
 
     try {
       final uri = Uri.parse(
-        '${AppConfig.quranApiBaseUrl}/recitations/$reciterId/by_ayah/$ayahKey',
+        '${AppConfig.quranApiBaseUrl}/recitations/$reciterId/by_ayah/$ayahKey?segments=true',
       );
       final response = await http.get(
         uri,
@@ -88,6 +118,13 @@ class QuranAudioService extends ChangeNotifier {
         if (audioFiles != null && audioFiles.isNotEmpty) {
           final rawUrl = audioFiles.first['url'] as String?;
           if (rawUrl != null && rawUrl.isNotEmpty) {
+            final rawSegments = audioFiles.first['segments'] as List<dynamic>?;
+            if (rawSegments != null) {
+              _segmentsCache[cacheKey] = rawSegments
+                  .whereType<List<dynamic>>()
+                  .map((s) => s.map((n) => (n as num).toInt()).toList())
+                  .toList();
+            }
             final resolved = rawUrl.startsWith('http')
                 ? rawUrl
                 : 'https://verses.quran.com/$rawUrl';

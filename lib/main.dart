@@ -3,6 +3,7 @@ import 'core/localization/app_locale.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/home_shell.dart';
 import 'features/splash/splash_screen.dart';
+import 'services/settings_store.dart';
 
 void main() {
   runApp(const QuranicEncyclopediaApp());
@@ -38,7 +39,10 @@ class _QuranicEncyclopediaAppState extends State<QuranicEncyclopediaApp> {
           isDarkMode: _isDarkMode,
           onToggleTheme: () => setState(() => _isDarkMode = !_isDarkMode),
           language: _language,
-          onChangeLanguage: (lang) => setState(() => _language = lang),
+          onChangeLanguage: (lang) {
+            SettingsStore.instance.setLanguage(lang);
+            setState(() => _language = lang);
+          },
         ),
       ),
     );

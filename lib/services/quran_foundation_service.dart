@@ -81,11 +81,32 @@ class QuranFoundationService {
     }
   }
 
-  /// Fetches a single Ayah by key (e.g. "2:30") with Uthmani Arabic text and English translation,
-  /// caching permanently in SharedPreferences to avoid repeat API calls.
-  Future<Map<String, String>?> fetchAyahByKey(String ayahKey) async {
+  int _translationIdForLanguage(String languageCode) {
+    switch (languageCode) {
+      case 'ur':
+        return 97; // Tafheem e Qur'an - Syed Abu Ala Maududi (Urdu)
+      case 'tr':
+        return 77; // Diyanet Isleri (Turkish)
+      case 'id':
+        return 33; // Indonesian Ministry of Religious Affairs
+      case 'fr':
+        return 136; // Montada Islamic Foundation (French)
+      case 'es':
+        return 83; // Sheikh Isa Garcia (Spanish)
+      case 'en':
+      default:
+        return 131; // Saheeh International (English)
+    }
+  }
+
+  /// Fetches a single Ayah by key (e.g. "2:30") with Uthmani Arabic text and translation
+  /// in the selected language, caching permanently in SharedPreferences.
+  Future<Map<String, String>?> fetchAyahByKey(
+    String ayahKey, {
+    String languageCode = 'en',
+  }) async {
     final prefs = await SharedPreferences.getInstance();
-    final cacheKey = 'ayah_cache_$ayahKey';
+    final cacheKey = 'ayah_cache_${languageCode}_$ayahKey';
     final saved = prefs.getString(cacheKey);
     if (saved != null && saved.isNotEmpty) {
       final decoded = jsonDecode(saved) as Map<String, dynamic>;
@@ -100,25 +121,79 @@ class QuranFoundationService {
     }
 
     try {
+      final translationId = _translationIdForLanguage(languageCode);
       final uri = Uri.parse(
-        '${AppConfig.quranApiBaseUrl}/verses/by_key/$ayahKey?language=en&translations=131&fields=text_uthmani',
+        '${AppConfig.quranApiBaseUrl}/verses/by_key/$ayahKey?language=$languageCode&translations=$translationId&fields=text_uthmani',
       );
       final response = await _client.get(
         uri,
         headers: {'x-client-id': AppConfig.quranClientId},
       );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+        final verse = decoded['verse'] as Map<String, dynamic>?;
+        if (verse != null) {
+          final arabic = verse['text_uthmani'] as String? ?? '';
+          final translations = verse['translations'] as List<dynamic>? ?? const [];
+          final translation = translations.isNotEmpty
+              ? (translations.first['text'] as String? ?? '')
+                  .replaceAll(RegExp(r'<[^>]*>'), '')
+              : '';
+
+          if (translation.isNotEmpty) {
+            final result = {'arabic': arabic, 'translation': translation};
+            await prefs.setString(cacheKey, jsonEncode(result));
+            return result;
+          }
+        }
+      }
+    } catch (_) {}
+
+    return _fetchFromAlQuranCloud(ayahKey, languageCode, prefs, cacheKey);
+  }
+
+  String _alQuranCloudEdition(String languageCode) {
+    switch (languageCode) {
+      case 'ur':
+        return 'ur.jalandhry';
+      case 'tr':
+        return 'tr.diyanet';
+      case 'id':
+        return 'id.indonesian';
+      case 'fr':
+        return 'fr.hamidullah';
+      case 'es':
+        return 'es.cortes';
+      case 'ar':
+        return 'ar.muyassar';
+      case 'en':
+      default:
+        return 'en.sahih';
+    }
+  }
+
+  Future<Map<String, String>?> _fetchFromAlQuranCloud(
+    String ayahKey,
+    String languageCode,
+    SharedPreferences prefs,
+    String cacheKey,
+  ) async {
+    try {
+      final edition = _alQuranCloudEdition(languageCode);
+      final uri = Uri.parse(
+        'https://api.alquran.cloud/v1/ayah/$ayahKey/editions/quran-uthmani,$edition',
+      );
+      final response = await _client.get(uri);
       if (response.statusCode != 200) return null;
 
       final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-      final verse = decoded['verse'] as Map<String, dynamic>?;
-      if (verse == null) return null;
+      final data = decoded['data'] as List<dynamic>? ?? const [];
+      if (data.length < 2) return null;
 
-      final arabic = verse['text_uthmani'] as String? ?? '';
-      final translations = verse['translations'] as List<dynamic>? ?? const [];
-      final translation = translations.isNotEmpty
-          ? (translations.first['text'] as String? ?? '')
-              .replaceAll(RegExp(r'<[^>]*>'), '')
-          : '';
+      final arabic = (data[0] as Map<String, dynamic>)['text'] as String? ?? '';
+      final translation =
+          (data[1] as Map<String, dynamic>)['text'] as String? ?? '';
+      if (arabic.isEmpty || translation.isEmpty) return null;
 
       final result = {'arabic': arabic, 'translation': translation};
       await prefs.setString(cacheKey, jsonEncode(result));
